@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club DXN - Mairana | Inés Flores Flores</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- SVG PRODUCT IMAGES AS INLINE DATA -->
+<script>
+const IMGS = {
+  logo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80">
+    <rect width="240" height="80" fill="none"/>
+    <circle cx="30" cy="40" r="28" fill="#c9a227"/>
+    <text x="30" y="46" font-family="serif" font-size="20" font-weight="900" fill="white" text-anchor="middle">DXN</text>
+    <text x="80" y="35" font-family="serif" font-size="28" font-weight="900" fill="white">DXN</text>
+    <text x="80" y="58" font-family="sans-serif" font-size="11" font-weight="400" fill="#c9a227" letter-spacing="3">INTERNATIONAL</text>
+    <path d="M72 42 L220 42" stroke="#c9a227" stroke-width="0.8" opacity="0.5"/>
+  </svg>`,
+
+  cafe3en1: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#3d1f0a"/>
+        <stop offset="100%" style="stop-color:#7a3e10"/>
+      </linearGradient>
+      <linearGradient id="box1" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#8B4513"/>
+        <stop offset="100%" style="stop-color:#5c2d0a"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg1)"/>
+    <!-- Steam -->
+    <path d="M120 60 Q115 45 120 30 Q125 15 120 5" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.4" stroke-linecap="round"/>
+    <path d="M150 55 Q145 40 150 25 Q155 10 150 0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.4" stroke-linecap="round"/>
+    <path d="M180 60 Q175 45 180 30 Q185 15 180 5" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.4" stroke-linecap="round"/>
+    <!-- Cup -->
+    <path d="M90 80 L110 160 L190 160 L210 80 Z" fill="url(#box1)" rx="4"/>
+    <ellipse cx="150" cy="80" rx="60" ry="15" fill="#a0522d"/>
+    <ellipse cx="150" cy="160" rx="40" ry="10" fill="#5c2d0a"/>
+    <!-- Coffee liquid -->
+    <ellipse cx="150" cy="90" rx="50" ry="12" fill="#2c1203"/>
+    <!-- Box label area -->
+    <rect x="100" y="95" width="100" height="55" rx="4" fill="rgba(255,255,255,0.12)"/>
+    <text x="150" y="115" font-family="serif" font-size="13" font-weight="900" fill="#e8c86a" text-anchor="middle">LINGZHI</text>
+    <text x="150" y="130" font-family="serif" font-size="10" fill="white" text-anchor="middle" opacity="0.9">COFFEE</text>
+    <text x="150" y="143" font-family="sans-serif" font-size="9" fill="#c9a227" text-anchor="middle">3 en 1</text>
+    <!-- Mushroom icon -->
+    <path d="M140 175 Q150 163 160 175" fill="#c9a227"/>
+    <rect x="147" y="175" width="6" height="10" rx="1" fill="#c9a227"/>
+    <!-- DXN text -->
+    <text x="150" y="205" font-family="sans-serif" font-size="11" font-weight="700" fill="#c9a227" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  cafeNegro: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#0a0a0a"/>
+        <stop offset="100%" style="stop-color:#2a2a2a"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg2)"/>
+    <!-- Espresso cup -->
+    <path d="M105 85 L120 155 L180 155 L195 85 Z" fill="#1a1a1a" stroke="#c9a227" stroke-width="1.5"/>
+    <ellipse cx="150" cy="85" rx="45" ry="11" fill="#222"/>
+    <!-- Handle -->
+    <path d="M195 95 Q220 95 220 115 Q220 135 195 135" fill="none" stroke="#c9a227" stroke-width="3"/>
+    <!-- Black coffee surface -->
+    <ellipse cx="150" cy="92" rx="38" ry="9" fill="#080808"/>
+    <ellipse cx="150" cy="92" rx="25" ry="6" fill="#111" opacity="0.8"/>
+    <!-- Label -->
+    <rect x="108" y="100" width="84" height="45" rx="3" fill="rgba(201,162,39,0.15)" stroke="rgba(201,162,39,0.3)" stroke-width="0.5"/>
+    <text x="150" y="118" font-family="serif" font-size="11" font-weight="900" fill="#c9a227" text-anchor="middle">CAFÉ NEGRO</text>
+    <text x="150" y="131" font-family="serif" font-size="9" fill="white" text-anchor="middle" opacity="0.8">LINGZHI</text>
+    <text x="150" y="142" font-family="sans-serif" font-size="7.5" fill="#888" text-anchor="middle">SIN AZÚCAR</text>
+    <!-- Stars/dots decoration -->
+    <circle cx="120" cy="70" r="2" fill="#c9a227" opacity="0.6"/>
+    <circle cx="150" cy="65" r="2.5" fill="#c9a227" opacity="0.8"/>
+    <circle cx="180" cy="70" r="2" fill="#c9a227" opacity="0.6"/>
+    <!-- Mushroom small -->
+    <path d="M143 170 Q150 162 157 170" fill="#c9a227" opacity="0.8"/>
+    <rect x="148" y="170" width="4" height="8" fill="#c9a227" opacity="0.8"/>
+    <text x="150" y="205" font-family="sans-serif" font-size="11" font-weight="700" fill="#c9a227" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  zhiMocha: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#1a0805"/>
+        <stop offset="100%" style="stop-color:#3d1a0a"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg3)"/>
+    <!-- Chocolate drizzle bg -->
+    <path d="M0 60 Q75 40 150 60 Q225 80 300 60" stroke="#4a1a05" stroke-width="25" fill="none" opacity="0.5"/>
+    <!-- Mocha cup -->
+    <path d="M95 90 L115 160 L185 160 L205 90 Z" fill="#2c0f05" stroke="#8B4513" stroke-width="1.5"/>
+    <ellipse cx="150" cy="90" rx="55" ry="13" fill="#3d1505"/>
+    <!-- Whipped cream on top -->
+    <ellipse cx="150" cy="87" rx="42" ry="10" fill="#f5f0e8"/>
+    <path d="M115 87 Q125 78 135 87 Q145 78 155 87 Q165 78 175 87 Q180 82 185 87" fill="none" stroke="#ede8d5" stroke-width="3"/>
+    <!-- Chocolate drizzle on cream -->
+    <path d="M125 85 Q140 90 155 82 Q165 87 175 84" fill="none" stroke="#5c2d0a" stroke-width="2" opacity="0.8"/>
+    <!-- Label -->
+    <rect x="103" y="100" width="94" height="50" rx="3" fill="rgba(255,255,255,0.1)"/>
+    <text x="150" y="118" font-family="serif" font-size="14" font-weight="900" fill="#c9a227" text-anchor="middle">ZHI</text>
+    <text x="150" y="133" font-family="serif" font-size="13" font-weight="900" fill="#e8866a" text-anchor="middle">MOCHA</text>
+    <text x="150" y="145" font-family="sans-serif" font-size="7" fill="#aaa" text-anchor="middle">CAFÉ + GANODERMA</text>
+    <!-- Cocoa beans -->
+    <ellipse cx="100" cy="170" rx="8" ry="5" fill="#5c2d0a" transform="rotate(-20,100,170)"/>
+    <ellipse cx="200" cy="170" rx="8" ry="5" fill="#5c2d0a" transform="rotate(20,200,170)"/>
+    <text x="150" y="205" font-family="sans-serif" font-size="11" font-weight="700" fill="#c9a227" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  cordyceps: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#0a1a0a"/>
+        <stop offset="100%" style="stop-color:#1a3d1a"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg4)"/>
+    <!-- Energy lines -->
+    <line x1="0" y1="110" x2="80" y2="90" stroke="#4caf7d" stroke-width="1" opacity="0.3"/>
+    <line x1="220" y1="90" x2="300" y2="110" stroke="#4caf7d" stroke-width="1" opacity="0.3"/>
+    <!-- Cordyceps mushroom illustration -->
+    <path d="M140 50 Q150 30 160 50 Q168 65 165 90 L135 90 Q132 65 140 50Z" fill="#8B6914" opacity="0.9"/>
+    <path d="M148 90 L148 140 Q148 145 152 145 L152 90Z" fill="#6B4F10" stroke="#5a4010" stroke-width="0.5"/>
+    <!-- Cup/pack below -->
+    <path d="M95 95 L110 165 L190 165 L205 95 Z" fill="#1a3d1a" stroke="#4caf7d" stroke-width="1.5"/>
+    <ellipse cx="150" cy="95" rx="55" ry="13" fill="#224d22"/>
+    <!-- Label -->
+    <rect x="103" y="105" width="94" height="50" rx="3" fill="rgba(76,175,125,0.15)"/>
+    <text x="150" y="121" font-family="serif" font-size="9" fill="#4caf7d" text-anchor="middle" letter-spacing="1">CORDYCEPS</text>
+    <text x="150" y="135" font-family="serif" font-size="13" font-weight="900" fill="#e8c86a" text-anchor="middle">COFFEE</text>
+    <text x="150" y="148" font-family="sans-serif" font-size="8" fill="#aaa" text-anchor="middle">3 en 1</text>
+    <!-- Energy bolt -->
+    <path d="M120 180 L135 165 L130 175 L145 160 L140 172 L155 158" fill="none" stroke="#e8c86a" stroke-width="2" stroke-linecap="round"/>
+    <text x="150" y="208" font-family="sans-serif" font-size="11" font-weight="700" fill="#4caf7d" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  cocozhi: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#1a0a05"/>
+        <stop offset="100%" style="stop-color:#3d1505"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg5)"/>
+    <!-- Chocolate swirls bg -->
+    <circle cx="60" cy="60" r="40" fill="#2a0f05" opacity="0.5"/>
+    <circle cx="240" cy="160" r="50" fill="#2a0f05" opacity="0.5"/>
+    <!-- Cocoa mug -->
+    <rect x="95" y="80" width="110" height="90" rx="8" fill="#3d1505" stroke="#8B4513" stroke-width="2"/>
+    <!-- Mug handle -->
+    <path d="M205 95 Q230 95 230 120 Q230 145 205 145" fill="none" stroke="#8B4513" stroke-width="4"/>
+    <!-- Hot chocolate surface -->
+    <ellipse cx="150" cy="80" rx="55" ry="13" fill="#5c2d0a"/>
+    <ellipse cx="150" cy="80" rx="45" ry="10" fill="#7a3e10"/>
+    <!-- Foam/cream on top -->
+    <path d="M108 75 Q120 65 132 75 Q144 65 156 75 Q168 65 180 75 Q192 65 195 75" fill="none" stroke="#f0ebe0" stroke-width="5" stroke-linecap="round"/>
+    <!-- Cocoa powder sprinkle -->
+    <text x="150" y="98" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.3)" text-anchor="middle">· · · · · · · ·</text>
+    <!-- Label on mug -->
+    <text x="150" y="120" font-family="serif" font-size="16" font-weight="900" fill="#e8c86a" text-anchor="middle">Cocozhi</text>
+    <text x="150" y="135" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.7)" text-anchor="middle">BEBIDA DE CHOCOLATE</text>
+    <text x="150" y="148" font-family="sans-serif" font-size="7.5" fill="#c9a227" text-anchor="middle">+ GANODERMA</text>
+    <!-- Chocolate squares decoration -->
+    <rect x="85" y="180" width="14" height="14" rx="2" fill="#5c2d0a" stroke="#8B4513" stroke-width="1"/>
+    <rect x="101" y="180" width="14" height="14" rx="2" fill="#7a3e10" stroke="#8B4513" stroke-width="1"/>
+    <rect x="185" y="180" width="14" height="14" rx="2" fill="#5c2d0a" stroke="#8B4513" stroke-width="1"/>
+    <rect x="201" y="180" width="14" height="14" rx="2" fill="#7a3e10" stroke="#8B4513" stroke-width="1"/>
+    <text x="150" y="205" font-family="sans-serif" font-size="11" font-weight="700" fill="#c9a227" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  teLatte: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg6" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#0a1a10"/>
+        <stop offset="100%" style="stop-color:#1a3d25"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg6)"/>
+    <!-- Tea leaves scattered -->
+    <ellipse cx="80" cy="50" rx="12" ry="5" fill="#2d5a2d" transform="rotate(-30,80,50)" opacity="0.6"/>
+    <ellipse cx="220" cy="170" rx="10" ry="4" fill="#2d5a2d" transform="rotate(20,220,170)" opacity="0.6"/>
+    <ellipse cx="240" cy="50" rx="8" ry="3" fill="#2d5a2d" transform="rotate(-15,240,50)" opacity="0.5"/>
+    <!-- Glass/cup -->
+    <path d="M100 75 L110 165 L190 165 L200 75 Z" fill="rgba(240,235,220,0.1)" stroke="#c9a227" stroke-width="1.5"/>
+    <!-- Tea layers -->
+    <path d="M101 120 L109 165 L191 165 L199 120 Z" fill="#7a5a15" opacity="0.7"/>
+    <path d="M100 75 L101 120 L199 120 L200 75 Z" fill="rgba(240,235,220,0.15)"/>
+    <!-- Milk swirl on top -->
+    <path d="M110 90 Q130 78 150 88 Q170 78 190 90" fill="rgba(240,235,220,0.5)" stroke="rgba(240,235,220,0.3)" stroke-width="1"/>
+    <!-- Foam top -->
+    <ellipse cx="150" cy="82" rx="48" ry="10" fill="rgba(240,235,220,0.4)"/>
+    <!-- Label -->
+    <rect x="105" y="95" width="90" height="55" rx="3" fill="rgba(201,162,39,0.15)"/>
+    <text x="150" y="112" font-family="serif" font-size="9" fill="#c9a227" text-anchor="middle" letter-spacing="1">TÉ LATTE</text>
+    <text x="150" y="127" font-family="serif" font-size="13" font-weight="900" fill="white" text-anchor="middle">Lingzhi</text>
+    <text x="150" y="141" font-family="sans-serif" font-size="7.5" fill="#aaa" text-anchor="middle">12 sobres × 30g</text>
+    <!-- Tea steam -->
+    <path d="M135 68 Q132 55 135 45" stroke="rgba(240,235,220,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M150 65 Q147 50 150 40" stroke="rgba(240,235,220,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M165 68 Q162 55 165 45" stroke="rgba(240,235,220,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="150" y="205" font-family="sans-serif" font-size="11" font-weight="700" fill="#c9a227" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  nutrizhi: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#1a3d2e"/>
+        <stop offset="100%" style="stop-color:#0a2018"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg7)"/>
+    <!-- Soy beans -->
+    <ellipse cx="75" cy="55" rx="16" ry="10" fill="#8B7355" opacity="0.7" transform="rotate(-20,75,55)"/>
+    <path d="M68 55 Q75 48 82 55" fill="#6B5335" opacity="0.7"/>
+    <ellipse cx="225" cy="165" rx="14" ry="9" fill="#8B7355" opacity="0.6" transform="rotate(15,225,165)"/>
+    <!-- Carton/box shape -->
+    <rect x="100" y="65" width="100" height="120" rx="5" fill="#1a5a3a" stroke="#4caf7d" stroke-width="1.5"/>
+    <polygon points="100,65 150,45 200,65" fill="#0f4a2a" stroke="#4caf7d" stroke-width="1"/>
+    <!-- Top fold lines -->
+    <line x1="100" y1="65" x2="150" y2="75" stroke="#4caf7d" stroke-width="0.8" opacity="0.5"/>
+    <line x1="200" y1="65" x2="150" y2="75" stroke="#4caf7d" stroke-width="0.8" opacity="0.5"/>
+    <!-- Label on box -->
+    <rect x="108" y="80" width="84" height="90" rx="3" fill="rgba(255,255,255,0.08)"/>
+    <text x="150" y="103" font-family="serif" font-size="16" font-weight="900" fill="#e8c86a" text-anchor="middle">Nutri</text>
+    <text x="150" y="120" font-family="serif" font-size="16" font-weight="900" fill="white" text-anchor="middle">Zhi</text>
+    <line x1="115" y1="127" x2="185" y2="127" stroke="#4caf7d" stroke-width="0.8" opacity="0.6"/>
+    <text x="150" y="141" font-family="sans-serif" font-size="8" fill="#c9a227" text-anchor="middle">BEBIDA DE SOYA</text>
+    <text x="150" y="153" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.6)" text-anchor="middle">MALTA + GANODERMA</text>
+    <!-- Soy icon -->
+    <circle cx="150" cy="168" r="7" fill="#8B7355" opacity="0.8"/>
+    <path d="M146 168 Q150 163 154 168" fill="#6B5335"/>
+    <text x="150" y="205" font-family="sans-serif" font-size="11" font-weight="700" fill="#4caf7d" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  spirulina: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg8" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#0a2010"/>
+        <stop offset="100%" style="stop-color:#1a4a25"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg8)"/>
+    <!-- Spirulina algae swirls -->
+    <path d="M50 80 Q90 50 130 80 Q170 110 210 80 Q250 50 290 80" stroke="#4caf7d" stroke-width="3" fill="none" opacity="0.3"/>
+    <path d="M10 130 Q50 100 90 130 Q130 160 170 130 Q210 100 250 130" stroke="#2d7a4f" stroke-width="2" fill="none" opacity="0.25"/>
+    <!-- Cereal box -->
+    <rect x="90" y="50" width="120" height="145" rx="6" fill="#1a5a25" stroke="#4caf7d" stroke-width="2"/>
+    <rect x="90" y="50" width="120" height="40" rx="6" fill="#0f3d18"/>
+    <!-- Top arch decoration -->
+    <path d="M90 90 Q150 70 210 90" fill="#0f3d18"/>
+    <!-- Label content -->
+    <text x="150" y="75" font-family="serif" font-size="10" font-weight="700" fill="#4caf7d" text-anchor="middle" letter-spacing="1">SPIRULINA</text>
+    <text x="150" y="88" font-family="serif" font-size="9" fill="#c9a227" text-anchor="middle">CEREAL</text>
+    <!-- Spiral/algae icon -->
+    <path d="M130 110 Q145 95 160 110 Q175 125 160 135 Q145 145 135 135 Q125 125 135 115" fill="none" stroke="#4caf7d" stroke-width="2.5"/>
+    <circle cx="135" cy="115" r="4" fill="#4caf7d"/>
+    <!-- Nutritional highlights -->
+    <rect x="98" y="150" width="104" height="35" rx="3" fill="rgba(76,175,125,0.15)"/>
+    <text x="150" y="162" font-family="sans-serif" font-size="7.5" fill="white" text-anchor="middle">60% PROTEÍNA VEGETAL</text>
+    <text x="150" y="174" font-family="sans-serif" font-size="7" fill="#c9a227" text-anchor="middle">VITAMINAS · MINERALES</text>
+    <!-- Grain/cereal bits -->
+    <circle cx="108" cy="125" r="4" fill="#c9a227" opacity="0.7"/>
+    <circle cx="192" cy="125" r="4" fill="#c9a227" opacity="0.7"/>
+    <text x="150" y="210" font-family="sans-serif" font-size="11" font-weight="700" fill="#4caf7d" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  rggl: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg9" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#0a2a10"/>
+        <stop offset="100%" style="stop-color:#1a4a2e"/>
+      </linearGradient>
+      <linearGradient id="bottle" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#1a5a2a"/>
+        <stop offset="50%" style="stop-color:#2d7a4f"/>
+        <stop offset="100%" style="stop-color:#1a5a2a"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg9)"/>
+    <!-- Mushroom illustration -->
+    <path d="M200 80 Q230 40 260 80 Q265 90 250 95 L210 95 Q195 90 200 80Z" fill="#8B6914" opacity="0.8"/>
+    <rect x="225" y="95" width="10" height="35" rx="2" fill="#6B5010" opacity="0.8"/>
+    <!-- Main bottle -->
+    <rect x="105" y="60" width="90" height="135" rx="12" fill="url(#bottle)" stroke="#4caf7d" stroke-width="1.5"/>
+    <!-- Bottle neck/cap -->
+    <rect x="128" y="48" width="44" height="18" rx="6" fill="#0f3d18" stroke="#4caf7d" stroke-width="1"/>
+    <rect x="136" y="40" width="28" height="12" rx="4" fill="#c9a227"/>
+    <!-- Label on bottle -->
+    <rect x="112" y="80" width="76" height="95" rx="4" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+    <text x="150" y="102" font-family="serif" font-size="20" font-weight="900" fill="#e8c86a" text-anchor="middle">RG</text>
+    <line x1="120" y1="110" x2="180" y2="110" stroke="#4caf7d" stroke-width="0.8" opacity="0.6"/>
+    <text x="150" y="124" font-family="sans-serif" font-size="7.5" fill="#4caf7d" text-anchor="middle" letter-spacing="1">REISHI GANODERMA</text>
+    <text x="150" y="137" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.6)" text-anchor="middle">90 CÁPSULAS</text>
+    <!-- Capsule illustration -->
+    <ellipse cx="150" cy="155" rx="12" ry="6" fill="#4caf7d" opacity="0.7"/>
+    <line x1="138" y1="155" x2="162" y2="155" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
+    <!-- Glow effect -->
+    <circle cx="150" cy="130" r="45" fill="rgba(76,175,125,0.05)"/>
+    <text x="150" y="208" font-family="sans-serif" font-size="11" font-weight="700" fill="#4caf7d" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  morinzyme: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg10" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#1a1a0a"/>
+        <stop offset="100%" style="stop-color:#3d3d10"/>
+      </linearGradient>
+      <linearGradient id="juice" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#d4a017"/>
+        <stop offset="100%" style="stop-color:#8B6914"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg10)"/>
+    <!-- Noni fruit illustration -->
+    <ellipse cx="75" cy="65" rx="28" ry="22" fill="#c8b87a" stroke="#8B7355" stroke-width="1.5"/>
+    <path d="M58 58 Q75 45 92 58 Q85 65 75 63 Q65 65 58 58Z" fill="#a09060"/>
+    <circle cx="70" cy="65" r="3" fill="#7a6940"/>
+    <circle cx="80" cy="70" r="3" fill="#7a6940"/>
+    <circle cx="72" cy="75" r="2.5" fill="#7a6940"/>
+    <!-- Juice bottle -->
+    <path d="M118 55 L125 165 L175 165 L182 55 Z" fill="url(#juice)" rx="6"/>
+    <rect x="130" y="45" width="40" height="16" rx="5" fill="#5a4510" stroke="#c9a227" stroke-width="1"/>
+    <rect x="138" y="38" width="24" height="11" rx="4" fill="#c9a227"/>
+    <!-- Bottle label -->
+    <rect x="120" y="75" width="60" height="75" rx="3" fill="rgba(255,255,255,0.2)"/>
+    <text x="150" y="96" font-family="serif" font-size="11" font-weight="900" fill="#3d1f0a" text-anchor="middle">Morin</text>
+    <text x="150" y="110" font-family="serif" font-size="11" font-weight="900" fill="#3d1f0a" text-anchor="middle">zyme</text>
+    <line x1="124" y1="116" x2="176" y2="116" stroke="#3d1f0a" stroke-width="0.7" opacity="0.5"/>
+    <text x="150" y="128" font-family="sans-serif" font-size="7" fill="#3d1f0a" text-anchor="middle">NONI FERMENTADO</text>
+    <!-- Enzyme bubbles -->
+    <circle cx="135" cy="145" r="4" fill="rgba(255,255,255,0.4)"/>
+    <circle cx="150" cy="148" r="3" fill="rgba(255,255,255,0.3)"/>
+    <circle cx="165" cy="143" r="5" fill="rgba(255,255,255,0.35)"/>
+    <text x="150" y="205" font-family="sans-serif" font-size="11" font-weight="700" fill="#c9a227" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  mycoveggie: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg11" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#0a1a0a"/>
+        <stop offset="100%" style="stop-color:#1a3d1a"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg11)"/>
+    <!-- Vegetables scattered -->
+    <ellipse cx="70" cy="60" rx="15" ry="8" fill="#4caf7d" opacity="0.5" transform="rotate(-30,70,60)"/>
+    <path d="M62 55 L70 45 L78 55" fill="#2d7a4f" opacity="0.5"/>
+    <circle cx="230" cy="160" r="12" fill="#4caf7d" opacity="0.4"/>
+    <path d="M224 153 Q230 145 236 153" fill="#2d7a4f" opacity="0.4"/>
+    <!-- Bottle -->
+    <rect x="105" y="55" width="90" height="140" rx="14" fill="#1a4a1a" stroke="#4caf7d" stroke-width="1.5"/>
+    <rect x="127" y="43" width="46" height="18" rx="7" fill="#0f3010" stroke="#4caf7d" stroke-width="1"/>
+    <rect x="137" y="35" width="26" height="12" rx="4" fill="#4caf7d"/>
+    <!-- Label -->
+    <rect x="112" y="75" width="76" height="100" rx="4" fill="rgba(255,255,255,0.1)"/>
+    <!-- Mushroom + veggie icon -->
+    <path d="M133 100 Q150 85 167 100 Q170 107 165 110 L135 110 Q130 107 133 100Z" fill="#8B6914" opacity="0.9"/>
+    <rect x="147" y="110" width="6" height="15" rx="1.5" fill="#6B5010"/>
+    <!-- Leaf -->
+    <path d="M155 118 Q165 108 170 118 Q165 128 155 118Z" fill="#4caf7d" opacity="0.8"/>
+    <text x="150" y="147" font-family="serif" font-size="12" font-weight="900" fill="#e8c86a" text-anchor="middle">Myco</text>
+    <text x="150" y="162" font-family="serif" font-size="12" font-weight="900" fill="#4caf7d" text-anchor="middle">Veggie</text>
+    <text x="150" y="176" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.5)" text-anchor="middle">FIBRA DIETÉTICA</text>
+    <text x="150" y="207" font-family="sans-serif" font-size="11" font-weight="700" fill="#4caf7d" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  dental: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg12" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#051a1a"/>
+        <stop offset="100%" style="stop-color:#0a3d3d"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg12)"/>
+    <!-- Toothbrush illustration -->
+    <rect x="195" y="40" width="18" height="120" rx="9" fill="#2d7a4f" stroke="#4caf7d" stroke-width="1.5" transform="rotate(15,204,100)"/>
+    <rect x="196" y="38" width="16" height="35" rx="4" fill="#f0ebe0" transform="rotate(15,204,100)"/>
+    <!-- Toothpaste tube -->
+    <path d="M125 50 L125 160 Q125 170 135 170 L165 170 Q175 170 175 160 L175 50 Z" fill="#0a5a5a" stroke="#4caf7d" stroke-width="1.5"/>
+    <rect x="125" y="155" width="50" height="20" rx="8" fill="#084545"/>
+    <path d="M148 160 Q150 165 152 160 Q155 165 158 155" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+    <!-- Tube cap -->
+    <rect x="135" y="40" width="30" height="18" rx="5" fill="#c9a227" stroke="#a08020" stroke-width="1"/>
+    <!-- Label on tube -->
+    <rect x="130" y="70" width="40" height="75" rx="3" fill="rgba(255,255,255,0.1)"/>
+    <!-- Tooth icon -->
+    <path d="M140 82 Q145 74 150 82 Q155 74 160 82 Q163 90 162 98 L158 115 Q155 120 150 118 Q145 120 142 115 L138 98 Q137 90 140 82Z" fill="white" stroke="#ccc" stroke-width="0.5"/>
+    <path d="M140 82 L162 82" stroke="#e0e0e0" stroke-width="0.5" opacity="0.5"/>
+    <text x="150" y="130" font-family="sans-serif" font-size="7.5" fill="#4caf7d" text-anchor="middle">GANOZHI</text>
+    <text x="150" y="142" font-family="sans-serif" font-size="6.5" fill="rgba(255,255,255,0.5)" text-anchor="middle">SIN FLÚOR</text>
+    <!-- Stars - freshness -->
+    <text x="100" y="100" font-family="sans-serif" font-size="16" fill="#c9a227" opacity="0.6">✦</text>
+    <text x="190" y="80" font-family="sans-serif" font-size="12" fill="#4caf7d" opacity="0.5">✦</text>
+    <text x="150" y="207" font-family="sans-serif" font-size="11" font-weight="700" fill="#4caf7d" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  shampoo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg13" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#0a0a1a"/>
+        <stop offset="100%" style="stop-color:#1a1a3d"/>
+      </linearGradient>
+      <linearGradient id="shbottle" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#1a1a5a"/>
+        <stop offset="50%" style="stop-color:#2d2d7a"/>
+        <stop offset="100%" style="stop-color:#1a1a5a"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg13)"/>
+    <!-- Foam bubbles bg -->
+    <circle cx="60" cy="60" r="20" fill="rgba(255,255,255,0.04)"/>
+    <circle cx="240" cy="40" r="15" fill="rgba(255,255,255,0.04)"/>
+    <circle cx="80" cy="160" r="25" fill="rgba(255,255,255,0.03)"/>
+    <!-- Shampoo bottle -->
+    <rect x="110" y="55" width="80" height="140" rx="20" fill="url(#shbottle)" stroke="#6666cc" stroke-width="1.5"/>
+    <!-- Pump top -->
+    <rect x="138" y="40" width="24" height="22" rx="5" fill="#1a1a4a" stroke="#6666cc" stroke-width="1"/>
+    <rect x="147" y="30" width="6" height="14" rx="3" fill="#6666cc"/>
+    <rect x="138" y="27" width="20" height="7" rx="2" fill="#5555bb"/>
+    <!-- Highlight on bottle -->
+    <path d="M115 80 L115 175" stroke="rgba(255,255,255,0.1)" stroke-width="4" stroke-linecap="round"/>
+    <!-- Hair strand decoration -->
+    <path d="M230 50 Q240 70 235 90 Q230 110 240 130" stroke="#c9a227" stroke-width="2" fill="none" opacity="0.6" stroke-linecap="round"/>
+    <path d="M235 50 Q248 72 242 95 Q236 118 245 140" stroke="#e8c86a" stroke-width="1.5" fill="none" opacity="0.4" stroke-linecap="round"/>
+    <!-- Label -->
+    <rect x="118" y="75" width="64" height="90" rx="4" fill="rgba(255,255,255,0.1)"/>
+    <text x="150" y="100" font-family="serif" font-size="12" font-weight="900" fill="#e8c86a" text-anchor="middle">GANOZHI</text>
+    <line x1="124" y1="108" x2="176" y2="108" stroke="#6666cc" stroke-width="0.8"/>
+    <text x="150" y="122" font-family="sans-serif" font-size="8" fill="#aaaaff" text-anchor="middle">SHAMPOO</text>
+    <text x="150" y="134" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.5)" text-anchor="middle">+ VITAMINA B5</text>
+    <text x="150" y="148" font-family="sans-serif" font-size="7" fill="#c9a227" text-anchor="middle">250 ml</text>
+    <text x="150" y="207" font-family="sans-serif" font-size="11" font-weight="700" fill="#6666cc" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`,
+
+  bodyFoam: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+    <defs>
+      <linearGradient id="bg14" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#1a0a10"/>
+        <stop offset="100%" style="stop-color:#3d1a25"/>
+      </linearGradient>
+      <linearGradient id="bfbottle" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#5a1a2a"/>
+        <stop offset="50%" style="stop-color:#7a2d4f"/>
+        <stop offset="100%" style="stop-color:#5a1a2a"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="220" fill="url(#bg14)"/>
+    <!-- Foam bubbles scattered -->
+    <circle cx="70" cy="70" r="15" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <circle cx="85" cy="90" r="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+    <circle cx="230" cy="50" r="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <circle cx="245" cy="160" r="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
+    <!-- Body foam bottle (oval/rounded) -->
+    <ellipse cx="150" cy="130" rx="55" ry="75" fill="url(#bfbottle)" stroke="#c9a227" stroke-width="1.5"/>
+    <!-- Pump -->
+    <rect x="138" y="48" width="24" height="22" rx="5" fill="#3a0f1a" stroke="#c9a227" stroke-width="1"/>
+    <rect x="148" y="38" width="4" height="14" rx="2" fill="#c9a227"/>
+    <rect x="135" y="34" width="18" height="7" rx="2" fill="#c9a227"/>
+    <!-- Highlight -->
+    <path d="M105 100 Q102 130 105 160" stroke="rgba(255,255,255,0.1)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- Foam out of pump -->
+    <circle cx="145" cy="30" r="6" fill="rgba(255,255,255,0.4)"/>
+    <circle cx="155" cy="26" r="5" fill="rgba(255,255,255,0.3)"/>
+    <circle cx="148" cy="20" r="4" fill="rgba(255,255,255,0.25)"/>
+    <!-- Label -->
+    <rect x="115" y="90" width="70" height="85" rx="4" fill="rgba(255,255,255,0.12)"/>
+    <text x="150" y="113" font-family="serif" font-size="11" font-weight="900" fill="#e8c86a" text-anchor="middle">GANOZHI</text>
+    <line x1="120" y1="120" x2="180" y2="120" stroke="#c9a227" stroke-width="0.8" opacity="0.5"/>
+    <text x="150" y="133" font-family="sans-serif" font-size="8" fill="#ffaacc" text-anchor="middle">BODY FOAM</text>
+    <text x="150" y="145" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.5)" text-anchor="middle">GEL DE DUCHA</text>
+    <text x="150" y="159" font-family="sans-serif" font-size="7" fill="#c9a227" text-anchor="middle">250 ml</text>
+    <text x="150" y="207" font-family="sans-serif" font-size="11" font-weight="700" fill="#c9a227" text-anchor="middle" letter-spacing="4">DXN</text>
+  </svg>`
+};
+
+// Convert SVG strings to data URIs
+function svgToDataUri(svg) {
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+window.PRODUCT_IMGS = {};
+for (const [key, svg] of Object.entries(IMGS)) {
+  window.PRODUCT_IMGS[key] = svgToDataUri(svg);
+}
+</script>
+
+<style>
+  :root {
+    --verde-oscuro: #1a4a2e;
+    --verde-medio: #2d7a4f;
+    --verde-claro: #4caf7d;
+    --dorado: #c9a227;
+    --dorado-claro: #e8c86a;
+    --crema: #f8f3e8;
+    --blanco: #ffffff;
+    --cafe-oscuro: #3d1f0a;
+    --texto-oscuro: #1c2b1e;
+    --gris-suave: #f0ebe0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Raleway', sans-serif; background: var(--crema); color: var(--texto-oscuro); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,28,16,0.96); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,162,39,0.25);
+  }
+  .nav-logo-wrap { display: flex; align-items: center; gap: 0.8rem; }
+  .nav-logo-svg { height: 36px; }
+  .nav-logo-text { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--dorado-claro); }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.78rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--dorado-claro); }
+
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d2418 0%, var(--verde-oscuro) 45%, #1a3d28 70%, var(--cafe-oscuro) 100%);
+    position: relative; display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 20% 50%, rgba(201,162,39,0.18) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(76,175,125,0.1) 0%, transparent 50%); }
+  .hero-deco { position:absolute; border-radius:50%; border:1px solid rgba(201,162,39,0.12); }
+  .hero-deco.d1 { width:650px; height:650px; top:-220px; right:-220px; }
+  .hero-deco.d2 { width:420px; height:420px; bottom:-120px; left:-120px; border-color:rgba(76,175,125,0.08); }
+  .hero-deco.d3 { width:180px; height:180px; top:12%; left:14%; border-color:rgba(201,162,39,0.18); }
+  .hero-content { position:relative; z-index:2; text-align:center; padding:2rem; max-width:880px; }
+  .badge-empresa { display:inline-block; border:1px solid var(--dorado); color:var(--dorado-claro); font-size:0.68rem; font-weight:600; letter-spacing:0.28em; text-transform:uppercase; padding:0.4rem 1.2rem; border-radius:2px; margin-bottom:2rem; animation:fadeInDown 0.8s ease both; }
+  .hero-logo-wrap { margin:0 auto 1.8rem; animation:fadeInDown 0.8s ease 0.1s both; }
+  .hero-logo-svg { height:90px; filter: drop-shadow(0 0 20px rgba(201,162,39,0.5)); }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(3rem,7vw,5.5rem); font-weight:900; color:var(--blanco); line-height:1.0; animation:fadeInUp 0.9s ease 0.2s both; }
+  .hero h1 span { color:var(--dorado-claro); font-style:italic; }
+  .hero-sub { font-size:0.95rem; color:rgba(255,255,255,0.55); margin-top:0.8rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:300; animation:fadeInUp 0.9s ease 0.4s both; }
+  .hero-tagline { font-size:1.15rem; color:rgba(255,255,255,0.82); margin-top:2rem; font-style:italic; font-family:'Playfair Display',serif; animation:fadeInUp 0.9s ease 0.5s both; }
+  .hero-cta { margin-top:2.8rem; animation:fadeInUp 0.9s ease 0.7s both; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .btn-primary { background:linear-gradient(135deg,var(--dorado),var(--dorado-claro)); color:var(--cafe-oscuro); padding:0.9rem 2.4rem; border-radius:3px; font-weight:700; font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:transform 0.2s,box-shadow 0.2s; box-shadow:0 4px 20px rgba(201,162,39,0.4); }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(201,162,39,0.5); }
+  .btn-whatsapp { background:#25D366; color:white; padding:0.9rem 2.4rem; border-radius:3px; font-weight:700; font-size:0.85rem; text-transform:uppercase; text-decoration:none; transition:transform 0.2s; display:flex; align-items:center; gap:0.5rem; box-shadow:0 4px 20px rgba(37,211,102,0.3); }
+  .btn-whatsapp:hover { transform:translateY(-2px); }
+
+  .intro-strip { background:var(--dorado); color:var(--cafe-oscuro); text-align:center; padding:0.9rem 2rem; font-weight:700; font-size:0.82rem; letter-spacing:0.14em; text-transform:uppercase; }
+
+  .about { padding:5rem 2rem; background:var(--blanco); }
+  .about-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .about-visual-card { background:linear-gradient(135deg,var(--verde-oscuro),var(--verde-medio)); border-radius:10px; padding:3rem; color:white; text-align:center; position:relative; overflow:hidden; }
+  .about-visual-card::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at top right, rgba(201,162,39,0.2),transparent 60%); }
+  .about-logo-wrap { margin:0 auto 1.2rem; position:relative; }
+  .about-logo-svg { height:65px; }
+  .about-visual-card h3 { font-family:'Playfair Display',serif; font-size:1.7rem; font-weight:700; position:relative; }
+  .about-visual-card p { font-size:0.88rem; opacity:0.75; margin-top:0.4rem; position:relative; }
+  .stat-row { display:flex; gap:1.2rem; margin-top:2rem; position:relative; }
+  .stat-item { flex:1; background:rgba(255,255,255,0.1); border-radius:6px; padding:1rem; text-align:center; }
+  .stat-item .num { font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:900; color:var(--dorado-claro); }
+  .stat-item .lbl { font-size:0.68rem; opacity:0.7; letter-spacing:0.1em; text-transform:uppercase; margin-top:0.2rem; }
+  .section-label { font-size:0.68rem; font-weight:700; letter-spacing:0.28em; text-transform:uppercase; color:var(--verde-claro); margin-bottom:0.8rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.9rem,3.5vw,2.8rem); font-weight:900; line-height:1.1; margin-bottom:1.5rem; }
+  .section-title em { color:var(--verde-medio); font-style:italic; }
+  .about-text p { font-size:0.97rem; line-height:1.8; color:#4a5550; margin-bottom:1rem; }
+  .pillars { display:flex; gap:0.8rem; margin-top:2rem; flex-wrap:wrap; }
+  .pillar { background:var(--gris-suave); border-radius:4px; padding:0.45rem 0.9rem; font-size:0.82rem; font-weight:600; color:var(--verde-oscuro); }
+
+  .productos { padding:5rem 2rem; background:var(--crema); }
+  .productos-header { text-align:center; max-width:700px; margin:0 auto 3rem; }
+  .tab-btns { display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap; margin-bottom:3rem; }
+  .tab-btn { background:none; border:1.5px solid #c5bda8; color:#7a7060; padding:0.5rem 1.2rem; border-radius:3px; font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; font-family:'Raleway',sans-serif; transition:all 0.2s; }
+  .tab-btn.active, .tab-btn:hover { background:var(--verde-oscuro); border-color:var(--verde-oscuro); color:white; }
+  .productos-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1.5rem; max-width:1200px; margin:0 auto; }
+  .product-card { background:white; border-radius:10px; overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,0.07); transition:transform 0.25s,box-shadow 0.25s; display:none; flex-direction:column; }
+  .product-card.visible { display:flex; }
+  .product-card:hover { transform:translateY(-5px); box-shadow:0 10px 32px rgba(0,0,0,0.12); }
+  .product-img-wrap { width:100%; height:200px; overflow:hidden; position:relative; }
+  .product-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; }
+  .product-card:hover .product-img-wrap img { transform:scale(1.05); }
+  .product-cat-badge { position:absolute; top:0.7rem; left:0.7rem; background:rgba(26,74,46,0.92); color:white; font-size:0.6rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:2px; }
+  .product-header { padding:1.2rem 1.4rem 0.5rem; }
+  .product-name { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--texto-oscuro); }
+  .product-body { padding:0 1.4rem 0.8rem; flex:1; }
+  .product-desc { font-size:0.84rem; line-height:1.65; color:#5a6660; margin-bottom:0.9rem; }
+  .product-benefits { display:flex; flex-wrap:wrap; gap:0.35rem; }
+  .benefit-tag { background:var(--gris-suave); color:var(--verde-oscuro); font-size:0.66rem; font-weight:700; padding:0.22rem 0.55rem; border-radius:3px; }
+  .product-price { border-top:1px solid #eee; padding:0.9rem 1.4rem; display:flex; justify-content:space-between; align-items:center; background:#fafaf8; margin-top:auto; }
+  .price-public { font-size:0.72rem; color:#888; }
+  .price-public strong { font-size:1.1rem; color:var(--texto-oscuro); font-family:'Playfair Display',serif; font-weight:700; display:block; }
+  .price-member { font-size:0.72rem; color:var(--verde-medio); font-weight:600; text-align:right; }
+  .price-member strong { display:block; font-size:0.95rem; color:var(--verde-oscuro); font-family:'Playfair Display',serif; }
+
+  .beneficios { padding:5rem 2rem; background:linear-gradient(135deg,var(--verde-oscuro),#0d2418); color:white; position:relative; overflow:hidden; }
+  .beneficios::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 80% 50%,rgba(201,162,39,0.1),transparent 60%); }
+  .beneficios-inner { max-width:1100px; margin:0 auto; position:relative; }
+  .beneficios-header { text-align:center; margin-bottom:3rem; }
+  .beneficios-header .section-label { color:var(--dorado-claro); }
+  .beneficios-header .section-title { color:white; }
+  .beneficios-header .section-title em { color:var(--dorado-claro); }
+  .beneficios-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.3rem; }
+  .beneficio-card { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:1.8rem 1.4rem; text-align:center; transition:background 0.2s,transform 0.2s; }
+  .beneficio-card:hover { background:rgba(255,255,255,0.1); transform:translateY(-3px); }
+  .beneficio-icon { font-size:2.4rem; margin-bottom:0.8rem; }
+  .beneficio-card h4 { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--dorado-claro); margin-bottom:0.5rem; }
+  .beneficio-card p { font-size:0.8rem; line-height:1.6; color:rgba(255,255,255,0.68); }
+
+  .ganoderma { padding:5rem 2rem; background:var(--blanco); }
+  .ganoderma-inner { max-width:1000px; margin:0 auto; text-align:center; }
+  .ganoderma-quote { font-family:'Playfair Display',serif; font-size:clamp(1.15rem,2vw,1.7rem); font-style:italic; color:var(--verde-oscuro); line-height:1.5; max-width:720px; margin:0 auto 2rem; padding:1.5rem 1.5rem 1.5rem 2rem; border-left:4px solid var(--dorado); text-align:left; background:var(--gris-suave); border-radius:0 6px 6px 0; }
+  .ganoderma-info { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; text-align:left; }
+  .gano-fact { background:var(--gris-suave); border-radius:8px; padding:1.5rem; }
+  .gano-fact h4 { font-family:'Playfair Display',serif; font-weight:700; color:var(--verde-oscuro); margin-bottom:0.5rem; }
+  .gano-fact p { font-size:0.83rem; line-height:1.65; color:#5a6660; }
+
+  .contacto { padding:5rem 2rem; background:var(--crema); }
+  .contacto-inner { max-width:750px; margin:0 auto; text-align:center; }
+  .contacto-card { background:white; border-radius:12px; padding:3rem; box-shadow:0 4px 30px rgba(0,0,0,0.08); margin-top:2rem; }
+  .owner-name { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--verde-oscuro); margin-bottom:0.3rem; }
+  .owner-title { font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--verde-claro); font-weight:600; margin-bottom:2rem; }
+  .contact-options { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .contact-option { display:flex; align-items:center; gap:0.7rem; text-decoration:none; color:var(--texto-oscuro); background:var(--gris-suave); padding:1rem 1.5rem; border-radius:6px; font-weight:600; transition:all 0.2s; border:1.5px solid transparent; }
+  .contact-option:hover { border-color:var(--verde-medio); background:#e8f3ec; transform:translateY(-2px); }
+  .contact-option .ci { font-size:1.5rem; }
+  .contact-option .info .small { font-size:0.68rem; color:#888; letter-spacing:0.1em; text-transform:uppercase; }
+  .contact-option .info .big { font-size:1rem; font-weight:700; color:var(--verde-oscuro); }
+
+  footer { background:var(--cafe-oscuro); color:rgba(255,255,255,0.45); text-align:center; padding:2rem; font-size:0.78rem; }
+  footer strong { color:var(--dorado-claro); }
+  .footer-logo-svg { height:32px; margin-bottom:1rem; opacity:0.6; }
+
+  @keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.6s ease,transform 0.6s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+
+  .wa-float { position:fixed; bottom:2rem; right:2rem; width:62px; height:62px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.9rem; box-shadow:0 4px 20px rgba(37,211,102,0.4); z-index:200; text-decoration:none; transition:transform 0.2s; animation:wapulse 2.5s infinite; }
+  .wa-float:hover { transform:scale(1.1); }
+  @keyframes wapulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)} 50%{box-shadow:0 4px 30px rgba(37,211,102,0.7),0 0 0 12px rgba(37,211,102,0.1)} }
+
+  @media(max-width:768px){.about-inner{grid-template-columns:1fr}.ganoderma-info{grid-template-columns:1fr}.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo-wrap">
+    <svg class="nav-logo-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="22" cy="30" r="20" fill="#c9a227"/>
+      <text x="22" y="35" font-family="serif" font-size="14" font-weight="900" fill="white" text-anchor="middle">DXN</text>
+      <text x="55" y="26" font-family="serif" font-size="22" font-weight="900" fill="white">DXN</text>
+      <text x="55" y="44" font-family="sans-serif" font-size="8" fill="#c9a227" letter-spacing="2">INTERNATIONAL</text>
+    </svg>
+    <span class="nav-logo-text">Club DXN · Mairana</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#ganoderma">Ganoderma</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-deco d1"></div><div class="hero-deco d2"></div><div class="hero-deco d3"></div>
+  <div class="hero-content">
+    <div class="badge-empresa">🌿 Empresa Líder Mundial en Ganoderma · +180 Países</div>
+    <div class="hero-logo-wrap">
+      <svg class="hero-logo-svg" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="38" cy="50" r="36" fill="#c9a227"/>
+        <circle cx="38" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+        <path d="M28 45 Q38 28 48 45 Q52 55 48 62 L28 62 Q24 55 28 45Z" fill="white" opacity="0.95"/>
+        <rect x="35" y="62" width="6" height="18" rx="2" fill="white" opacity="0.95"/>
+        <text x="110" y="42" font-family="Georgia,serif" font-size="38" font-weight="900" fill="white" letter-spacing="2">DXN</text>
+        <text x="110" y="62" font-family="sans-serif" font-size="11" fill="#c9a227" letter-spacing="4">INTERNATIONAL</text>
+        <line x1="108" y1="69" x2="270" y2="69" stroke="#c9a227" stroke-width="0.8" opacity="0.6"/>
+        <text x="110" y="82" font-family="sans-serif" font-size="8.5" fill="rgba(255,255,255,0.6)" letter-spacing="1.5">ONE WORLD ONE MARKET</text>
+      </svg>
+    </div>
+    <h1>Club DXN<br><span>Mairana</span></h1>
+    <p class="hero-sub">Santa Cruz · Bolivia</p>
+    <p class="hero-tagline">"Salud natural para toda tu familia"</p>
+    <div class="hero-cta">
+      <a href="#productos" class="btn-primary">Ver Productos</a>
+      <a href="https://wa.me/59171332678" class="btn-whatsapp" target="_blank"><span>📲</span> WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="intro-strip">🌿 Distribuidora Autorizada DXN · Mairana, Santa Cruz · Productos 100% Naturales con Ganoderma · 71332678</div>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-visual-card">
+        <div class="about-logo-wrap">
+          <svg class="about-logo-svg" viewBox="0 0 220 70" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="35" r="26" fill="rgba(201,162,39,0.3)"/>
+            <circle cx="28" cy="35" r="20" fill="rgba(201,162,39,0.5)"/>
+            <path d="M20 32 Q28 20 36 32 Q39 39 36 44 L20 44 Q17 39 20 32Z" fill="white" opacity="0.9"/>
+            <rect x="25" y="44" width="6" height="13" rx="2" fill="white" opacity="0.9"/>
+            <text x="68" y="30" font-family="Georgia,serif" font-size="28" font-weight="900" fill="white" letter-spacing="2">DXN</text>
+            <text x="68" y="48" font-family="sans-serif" font-size="9" fill="#e8c86a" letter-spacing="3">INTERNATIONAL</text>
+          </svg>
+        </div>
+        <h3>DXN Internacional</h3>
+        <p>Fundada en 1993 · Malasia</p>
+        <div class="stat-row">
+          <div class="stat-item"><div class="num">180+</div><div class="lbl">Países</div></div>
+          <div class="stat-item"><div class="num">30+</div><div class="lbl">Años</div></div>
+          <div class="stat-item"><div class="num">100%</div><div class="lbl">Natural</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Sobre Nosotros</div>
+      <h2 class="section-title">Tu bienestar, <em>nuestra misión</em></h2>
+      <p>DXN es la empresa líder mundial en la investigación, cultivo y comercialización del <strong>Ganoderma Lucidum</strong> — el hongo milenario conocido como "el Rey de las Hierbas". Desde Mairana, te traemos los mejores productos naturales directamente a tu puerta.</p>
+      <p>Contamos con la línea completa de productos DXN disponibles en Bolivia: bebidas funcionales, suplementos nutricionales y cuidado personal, elaborados con los más altos estándares de calidad internacional.</p>
+      <div class="pillars">
+        <span class="pillar">✅ Certificado Internacional</span>
+        <span class="pillar">🌿 Sin conservantes</span>
+        <span class="pillar">💚 Sin colorantes artificiales</span>
+        <span class="pillar">🏆 ISO 9001 · GMP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="productos" id="productos">
+  <div class="productos-header reveal">
+    <div class="section-label">Catálogo Bolivia 2025</div>
+    <h2 class="section-title">Nuestros <em>Productos</em></h2>
+    <p style="color:#6a7a72;font-size:0.93rem;margin-top:0.5rem;">Precios en Bolivianos (Bs.) — precio público / precio con código distribuidor.</p>
+  </div>
+  <div class="tab-btns">
+    <button class="tab-btn active" onclick="filterCat('todos',this)">Todos</button>
+    <button class="tab-btn" onclick="filterCat('bebida',this)">☕ Bebidas</button>
+    <button class="tab-btn" onclick="filterCat('suplemento',this)">💊 Suplementos</button>
+    <button class="tab-btn" onclick="filterCat('cuidado',this)">✨ Cuidado Personal</button>
+  </div>
+  <div class="productos-grid" id="grid"></div>
+</section>
+
+<section class="beneficios" id="beneficios">
+  <div class="beneficios-inner">
+    <div class="beneficios-header reveal">
+      <div class="section-label">¿Por qué DXN?</div>
+      <h2 class="section-title">Beneficios para tu <em>salud</em></h2>
+    </div>
+    <div class="beneficios-grid">
+      <div class="beneficio-card reveal"><div class="beneficio-icon">🛡️</div><h4>Sistema Inmune</h4><p>El Ganoderma potencia las defensas naturales del cuerpo, ayudando a prevenir enfermedades.</p></div>
+      <div class="beneficio-card reveal"><div class="beneficio-icon">⚡</div><h4>Energía & Vitalidad</h4><p>Los productos con Cordyceps y Ganoderma mejoran la resistencia física y mental, reduciendo la fatiga.</p></div>
+      <div class="beneficio-card reveal"><div class="beneficio-icon">🧠</div><h4>Salud Cognitiva</h4><p>Mejoran la concentración, memoria y función cerebral para estudiantes y profesionales.</p></div>
+      <div class="beneficio-card reveal"><div class="beneficio-icon">🫀</div><h4>Corazón & Circulación</h4><p>Ayudan a regular la presión arterial, el colesterol y mejorar la circulación sanguínea.</p></div>
+      <div class="beneficio-card reveal"><div class="beneficio-icon">🧹</div><h4>Desintoxicación</h4><p>Apoyan la eliminación de toxinas del hígado y tracto digestivo, promoviendo una limpieza profunda.</p></div>
+      <div class="beneficio-card reveal"><div class="beneficio-icon">😴</div><h4>Descanso & Estrés</h4><p>El Ganoderma actúa como adaptógeno: reduce el estrés y mejora la calidad del sueño.</p></div>
+      <div class="beneficio-card reveal"><div class="beneficio-icon">🩸</div><h4>Glucosa & Diabetes</h4><p>Contribuyen a regular los niveles de glucosa en sangre como complemento natural.</p></div>
+      <div class="beneficio-card reveal"><div class="beneficio-icon">🦴</div><h4>Articulaciones</h4><p>Propiedades antiinflamatorias que alivian dolores articulares y mantienen la salud ósea.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ganoderma" id="ganoderma">
+  <div class="ganoderma-inner">
+    <div class="section-label" style="text-align:center">El Ingrediente Estrella</div>
+    <h2 class="section-title reveal" style="text-align:center">¿Qué es el <em>Ganoderma Lucidum?</em></h2>
+    <blockquote class="ganoderma-quote reveal">
+      "Conocido en Asia como el 'Hongo de la Inmortalidad', el Ganoderma Lucidum ha sido utilizado en la medicina oriental por más de 4,000 años. DXN es el mayor productor de Ganoderma orgánico certificado del mundo."
+    </blockquote>
+    <div class="ganoderma-info reveal">
+      <div class="gano-fact"><h4>🔬 ¿Qué contiene?</h4><p>Rico en polisacáridos (betaglucanos), triterpenoides, germanio orgánico, adenosina y más de 400 compuestos bioactivos identificados por la ciencia.</p></div>
+      <div class="gano-fact"><h4>🌿 ¿Cómo funciona?</h4><p>Actúa como adaptógeno: ayuda al cuerpo a adaptarse al estrés, equilibra el sistema inmune y ejerce una acción antioxidante y antiinflamatoria sostenida.</p></div>
+      <div class="gano-fact"><h4>✅ ¿Es seguro?</h4><p>Son suplementos alimenticios naturales, seguros para consumo diario por toda la familia. Para condiciones de salud específicas, consulte siempre a su médico.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="contacto-inner">
+    <div class="section-label" style="text-align:center">📍 Mairana, Santa Cruz, Bolivia</div>
+    <h2 class="section-title reveal" style="text-align:center">Contáctanos <em>hoy</em></h2>
+    <p style="color:#6a7a72;text-align:center;font-size:0.95rem;">¿Quieres hacer tu pedido o conocer más? ¡Con gusto te atendemos!</p>
+    <div class="contacto-card reveal">
+      <div class="owner-name">Inés Flores Flores</div>
+      <div class="owner-title">Distribuidora Autorizada DXN · Mairana, Santa Cruz</div>
+      <div class="contact-options">
+        <a href="https://wa.me/59171332678?text=Hola%20Inés!%20Vi%20tu%20página%20Club%20DXN%20Mairana%20y%20me%20interesan%20los%20productos" class="contact-option" target="_blank">
+          <span class="ci">📲</span><div class="info"><div class="small">WhatsApp</div><div class="big">71332678</div></div>
+        </a>
+        <a href="tel:+59171332678" class="contact-option">
+          <span class="ci">📞</span><div class="info"><div class="small">Llamar directo</div><div class="big">71332678</div></div>
+        </a>
+      </div>
+      <p style="margin-top:2rem;font-size:0.78rem;color:#bbb;line-height:1.6;">⚠️ <em>Los productos DXN son suplementos alimenticios naturales, no medicamentos. Precios pueden variar. Consulte a su médico ante cualquier condición de salud.</em></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <svg class="footer-logo-svg" viewBox="0 0 200 55" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="22" cy="27" r="20" fill="#c9a227" opacity="0.7"/>
+    <path d="M14 24 Q22 13 30 24 Q33 30 30 35 L14 35 Q11 30 14 24Z" fill="white" opacity="0.8"/>
+    <rect x="19" y="35" width="6" height="12" rx="2" fill="white" opacity="0.8"/>
+    <text x="55" y="22" font-family="Georgia,serif" font-size="22" font-weight="900" fill="white" opacity="0.8">DXN</text>
+    <text x="55" y="38" font-family="sans-serif" font-size="8" fill="#c9a227" letter-spacing="2" opacity="0.7">INTERNATIONAL</text>
+  </svg>
+  <p><strong>Club DXN · Mairana</strong> — Distribuidora Independiente Autorizada DXN Bolivia</p>
+  <p style="margin-top:0.5rem">Inés Flores Flores · 📱 71332678 · Mairana, Santa Cruz, Bolivia</p>
+  <p style="margin-top:0.5rem;font-size:0.7rem">DXN International — "Un Mundo, Un Mercado" · Fundada 1993, Malasia</p>
+</footer>
+
+<a href="https://wa.me/59171332678?text=Hola%20Inés!%20Vi%20tu%20página%20Club%20DXN%20Mairana" class="wa-float" target="_blank">💬</a>
+
+<script>
+const products = [
+  { cat:'bebida', img:'cafe3en1', name:'Lingzhi Coffee 3 en 1', badge:'☕ Bebida · Café',
+    desc:'El café icónico de DXN. Mezcla de granos de café selecto con Ganoderma Lingzhi 100% puro, crema y azúcar. Sin colorantes ni conservantes artificiales. 20 sobres × 21g.',
+    tags:['⚡ Energía','🛡️ Inmunidad','🧠 Concentración','😴 Mejor sueño'],
+    pub:'Bs. 254', aff:'Bs. 169' },
+  { cat:'bebida', img:'cafeNegro', name:'Café Negro Lingzhi', badge:'⚫ Café Negro',
+    desc:'Café puro sin azúcar ni aditivos, con extracto de Ganoderma. Fuerte sabor y rico aroma. Ideal para quienes cuidan su consumo de azúcar. 20 sobres × 4.5g.',
+    tags:['🩺 Sin azúcar','🔥 Antioxidante','💪 Vitalidad','🩸 Circulación'],
+    pub:'Bs. 260', aff:'Bs. 173' },
+  { cat:'bebida', img:'zhiMocha', name:'Zhi Mocha', badge:'🍫 Café Moca',
+    desc:'Café con Ganoderma y cacao en polvo. Variedad cremosa y chocolatada del Lingzhi Coffee. Sabor único que combina el café con el chocolate. 20 sobres.',
+    tags:['😊 Endorfinas','🔥 Antioxidante','⚡ Energía'],
+    pub:'Bs. ~265', aff:'Bs. ~177' },
+  { cat:'bebida', img:'cordyceps', name:'Cordyceps Coffee 3 en 1', badge:'🌟 Cordyceps',
+    desc:'Café instantáneo con extracto de Cordyceps, el hongo de la energía y resistencia. Ideal para deportistas y personas activas. 20 sobres.',
+    tags:['💪 Resistencia física','🫁 Función pulmonar','⚡ Energía extra'],
+    pub:'Bs. 261', aff:'Bs. 174' },
+  { cat:'bebida', img:'cocozhi', name:'CocoZhi', badge:'🍫 Chocolate',
+    desc:'La bebida de chocolate familiar de DXN. Cocoa de alta calidad con extracto de Ganoderma. Apta para toda la familia, incluyendo niños. Reconfortante y nutritiva. 20 sobres × 32g.',
+    tags:['👨‍👩‍👧 Toda la familia','🧠 Concentración','🦴 Huesos'],
+    pub:'Bs. 300', aff:'Bs. 200' },
+  { cat:'bebida', img:'teLatte', name:'Té Latte Lingzhi', badge:'🫖 Té Latte',
+    desc:'Té premium con crema no láctea y extracto de Ganoderma. Sabor suave y aromático, perfecto para los amantes del té. 12 sobres × 30g.',
+    tags:['🌿 Antioxidante','😌 Relajación','🛡️ Inmunidad'],
+    pub:'Bs. 306', aff:'Bs. 204' },
+  { cat:'bebida', img:'nutrizhi', name:'NutriZhi', badge:'🥛 Soya · Malta',
+    desc:'Bebida de soya y malta con extracto de Ganoderma. Rico, cremoso y nutritivo. Excelente fuente de proteínas vegetales. Ideal para toda la familia. 20 sobres × 30g.',
+    tags:['💪 Proteína vegetal','🧸 Niños','🦴 Calcio','⚡ Energía'],
+    pub:'Bs. 425', aff:'Bs. 283' },
+  { cat:'suplemento', img:'spirulina', name:'Spirulina Cereal', badge:'🌾 Supercereal',
+    desc:'Cereal enriquecido con Spirulina — uno de los superalimentos más completos de la naturaleza. 60% proteína vegetal, vitaminas, minerales y antioxidantes. 30 sobres × 30g.',
+    tags:['🥇 Superalimento','💪 Alta proteína','🩸 Hierro','🛡️ Defensas'],
+    pub:'Bs. 561', aff:'Bs. 374' },
+  { cat:'suplemento', img:'rggl', name:'RG — Reishi Ganoderma', badge:'🍄 Ganoderma Puro',
+    desc:'Cápsulas de Ganoderma Lucidum puro, el hongo más investigado del mundo. Rico en polisacáridos, triterpenoides y germanio orgánico. 90 cápsulas.',
+    tags:['🛡️ Inmunomodulador','🔥 Antiinflamatorio','🩸 Presión · azúcar','🧬 Antioxidante'],
+    pub:'Consultar', aff:'71332678' },
+  { cat:'suplemento', img:'rggl', name:'GL — Ganocelium', badge:'🍄 Extracto Micelio',
+    desc:'Extracto concentrado del micelio de Ganoderma. Complementa al RG con compuestos únicos. Juntos forman la combinación más potente de Ganoderma. 90 cápsulas.',
+    tags:['💊 Máxima potencia','🫀 Corazón','🧠 Neurológico','🔬 Detox'],
+    pub:'Consultar', aff:'71332678' },
+  { cat:'suplemento', img:'morinzyme', name:'Morinzyme (Noni)', badge:'🌿 Noni Fermentado',
+    desc:'Jugo de Noni fermentado con todas sus enzimas naturales. Apoya la digestión, el metabolismo y la absorción de nutrientes a nivel celular.',
+    tags:['🫀 Digestión','⚡ Metabolismo','🌿 Antiinflamatorio'],
+    pub:'Consultar', aff:'71332678' },
+  { cat:'suplemento', img:'mycoveggie', name:'MycoVeggie', badge:'🌱 Fibra Vegetal',
+    desc:'Potente mezcla de fibra dietética de vegetales, hongos y hierbas. Apoya la salud digestiva, la desintoxicación natural y el control del peso.',
+    tags:['🧹 Detox','🦠 Microbiota','🩺 Colon','⚖️ Peso'],
+    pub:'Consultar', aff:'71332678' },
+  { cat:'cuidado', img:'dental', name:'Pasta Dental Ganozhi', badge:'🦷 Higiene Oral',
+    desc:'Pasta dental sin flúor ni sacarina con extracto de Ganoderma. Limpia eficazmente, protege las encías y deja un aliento fresco. Apta para toda la familia. 150g.',
+    tags:['🦷 Encías sanas','✨ Blanqueador','🦠 Antibacterial'],
+    pub:'Consultar', aff:'71332678' },
+  { cat:'cuidado', img:'shampoo', name:'Shampoo Ganozhi', badge:'🧴 Cabello',
+    desc:'Shampoo con pH balanceado enriquecido con Ganoderma y vitamina B5. Nutre el cuero cabelludo, fortalece las raíces y deja el cabello brillante. 250ml.',
+    tags:['💆 Cuero cabelludo','✨ Brillo natural','💪 Anticaída'],
+    pub:'Consultar', aff:'71332678' },
+  { cat:'cuidado', img:'bodyFoam', name:'Body Foam Ganozhi', badge:'🧼 Cuidado Corporal',
+    desc:'Gel de ducha con extracto de Ganoderma. Limpia suavemente la piel sin eliminar sus aceites naturales, dejándola suave, hidratada y radiante. 250ml.',
+    tags:['💧 Hidratación','🌿 Piel suave','✨ Brillo natural'],
+    pub:'Consultar', aff:'71332678' },
+];
+
+function renderProducts(filter) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  products.forEach(p => {
+    if (filter !== 'todos' && p.cat !== filter) return;
+    const imgSrc = window.PRODUCT_IMGS[p.img] || '';
+    const affLabel = p.aff.startsWith('Bs') ? `Con código<strong>${p.aff}</strong>` : `Contactar Inés<strong>${p.aff}</strong>`;
+    grid.innerHTML += `
+    <div class="product-card visible" data-cat="${p.cat}">
+      <div class="product-img-wrap">
+        <img src="${imgSrc}" alt="${p.name}">
+        <span class="product-cat-badge">${p.badge}</span>
+      </div>
+      <div class="product-header"><div class="product-name">${p.name}</div></div>
+      <div class="product-body">
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-benefits">${p.tags.map(t=>`<span class="benefit-tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="product-price">
+        <div class="price-public"><strong>${p.pub}</strong>Precio público</div>
+        <div class="price-member">${affLabel}</div>
+      </div>
+    </div>`;
+  });
+}
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+renderProducts('todos');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
